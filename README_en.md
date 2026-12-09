@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) | [English](./README_en.md)
 
-A workflow prototype for coordinating multiple generative-AI services in video production.
+AI Video Workflow is a desktop prototype that combines prompt generation, text-to-image, image-to-video, music generation, and final media composition.
 
 The project connects prompt generation, text-to-image, image-to-video, text-to-music, and media composition in one desktop application. Its focus is cross-provider orchestration, state management, and human review points.
 
