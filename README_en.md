@@ -6,7 +6,17 @@ Write prompts, compare generated images, animate the image you select, and add m
 
 Public desktop prototype source. External services generate the images, video, and music, so availability depends on their current account and API requirements.
 
-[Quick start](#quick-start) · [Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Contact](#contact)
+[Background](#context) · [Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Quick start](#quick-start) · [Contact](#contact)
+
+## Context
+
+Generative-video workflows often depend on several models and vendors: one interprets the brief, another creates images, and others generate video or music. Moving prompts and files manually between services increases waiting time, version-management overhead, and retry effort.
+
+AI Video Workflow organizes the steps into a visual pipeline and allows users to review and select outputs at key stages.
+
+## Who it is for
+
+Creators who want to connect image, video, and music generation for one piece of work, and developers studying how to integrate several generation services.
 
 ## Example workflow
 
@@ -37,6 +47,30 @@ Describe a scene, generate several images, and pick one. Animate that image, the
   <br>
   <em>Main interface: image parameters section.</em>
 </p>
+
+## Capabilities
+
+- **LLM prompt generation**: a built-in prompt generator powered by the Doubao LLM offers preset themes and scene combinations, producing a full set of image and music prompts plus draft titles and tags in one click (confirmed by a human before publishing)
+- **Text-to-image**: submits jobs to the LibLibAI platform with a wide choice of Checkpoints, LoRA models, and sampling parameters; candidates can be generated repeatedly and compared
+- **Image-to-video**: calls the Volcengine Jimeng I2V model to turn a selected still image into a smooth, natural-looking clip
+- **Text-to-music**: connects to the Jimeng music model to generate a custom soundtrack from a text description of style, mood, and instrumentation
+- **Asynchronous job orchestration**: polls task status across providers, collects output files, handles failure boundaries, and manages multiple candidate image, video, and audio versions
+- **Composition with human selection points**: FFmpeg composes the final video from the generated footage and music; prompt confirmation, image selection, and final review all remain human decisions, with page-through navigation for comparing candidate images
+- **Three-stage desktop interface**: the creation process is divided into "text-to-image → image-to-video → text-to-music & composition" stages, with centralized parameters, live media previews, task-state management, and a one-click reset in a PyQt5 UI
+
+## Using the interface and workflow
+
+### Prepare the prompts
+
+Describe the scene, framing, and mood. Review the editable prompt drafts, then choose the descriptions for image, video, and music generation.
+
+### Pick a candidate image
+
+The image-generation panel controls the model and parameters and displays the candidates. Check the subject and composition before sending a selected image to image-to-video generation.
+
+### Music and final assembly
+
+Separate services generate video and music. Check which stages completed before assembling the available results. Review motion, music volume, and duration. Changes in service access can affect individual stages.
 
 ## Quick Start
 
@@ -81,36 +115,6 @@ python ai-video-workflow.py
 ```
 
 A typical session: pick a theme and scenes to generate prompts and confirm them → generate images and page through the candidates → run image-to-video → generate the soundtrack and compose the final video (outputs are saved to the `output` directory, and the workflow can be reset at any time).
-
-## Using the interface and workflow
-
-### Prepare the prompts
-
-Describe the scene, framing, and mood. Review the editable prompt drafts, then choose the descriptions for image, video, and music generation.
-
-### Pick a candidate image
-
-The image-generation panel controls the model and parameters and displays the candidates. Check the subject and composition before sending a selected image to image-to-video generation.
-
-### Music and final assembly
-
-Separate services generate video and music. Check which stages completed before assembling the available results. Review motion, music volume, and duration. Changes in service access can affect individual stages.
-
-## Context
-
-Generative-video workflows often depend on several models and vendors: one interprets the brief, another creates images, and others generate video or music. Moving prompts and files manually between services increases waiting time, version-management overhead, and retry effort.
-
-AI Video Workflow organizes the steps into a visual pipeline and allows users to review and select outputs at key stages.
-
-## Capabilities
-
-- **LLM prompt generation**: a built-in prompt generator powered by the Doubao LLM offers preset themes and scene combinations, producing a full set of image and music prompts plus draft titles and tags in one click (confirmed by a human before publishing)
-- **Text-to-image**: submits jobs to the LibLibAI platform with a wide choice of Checkpoints, LoRA models, and sampling parameters; candidates can be generated repeatedly and compared
-- **Image-to-video**: calls the Volcengine Jimeng I2V model to turn a selected still image into a smooth, natural-looking clip
-- **Text-to-music**: connects to the Jimeng music model to generate a custom soundtrack from a text description of style, mood, and instrumentation
-- **Asynchronous job orchestration**: polls task status across providers, collects output files, handles failure boundaries, and manages multiple candidate image, video, and audio versions
-- **Composition with human selection points**: FFmpeg composes the final video from the generated footage and music; prompt confirmation, image selection, and final review all remain human decisions, with page-through navigation for comparing candidate images
-- **Three-stage desktop interface**: the creation process is divided into "text-to-image → image-to-video → text-to-music & composition" stages, with centralized parameters, live media previews, task-state management, and a one-click reset in a PyQt5 UI
 
 ## Workflow
 
