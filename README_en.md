@@ -36,47 +36,6 @@ Describe a scene, generate several images, and pick one. Animate that image, the
   <em>Main interface: image parameters section.</em>
 </p>
 
-## Context
-
-Generative-video workflows often depend on several models and vendors: one interprets the brief, another creates images, and others generate video or music. Moving prompts and files manually between services increases waiting time, version-management overhead, and retry effort.
-
-AI Video Workflow organizes the steps into a visual pipeline and allows users to review and select outputs at key stages.
-
-## Capabilities
-
-- **LLM prompt generation**: a built-in prompt generator powered by the Doubao LLM offers preset themes and scene combinations, producing a full set of image and music prompts plus draft titles and tags in one click (confirmed by a human before publishing)
-- **Text-to-image**: submits jobs to the LibLibAI platform with a wide choice of Checkpoints, LoRA models, and sampling parameters; candidates can be generated repeatedly and compared
-- **Image-to-video**: calls the Volcengine Jimeng I2V model to turn a selected still image into a smooth, natural-looking clip
-- **Text-to-music**: connects to the Jimeng music model to generate a custom soundtrack from a text description of style, mood, and instrumentation
-- **Asynchronous job orchestration**: polls task status across providers, collects output files, handles failure boundaries, and manages multiple candidate image, video, and audio versions
-- **Composition with human selection points**: FFmpeg composes the final video from the generated footage and music; prompt confirmation, image selection, and final review all remain human decisions, with page-through navigation for comparing candidate images
-- **Three-stage desktop interface**: the creation process is divided into "text-to-image → image-to-video → text-to-music & composition" stages, with centralized parameters, live media previews, task-state management, and a one-click reset in a PyQt5 UI
-
-## Workflow
-
-```text
-Creative brief
-    -> Prompt generation
-    -> Human review
-    -> Text-to-image
-    -> Image selection
-    -> Image-to-video
-    -> Music generation
-    -> Media composition
-    -> Final review
-```
-
-## Technical Design
-
-- `LiblibClient`: text-to-image submission and status polling
-- `JimengI2VClient`: image-to-video provider adapter
-- `JimengMusicClient`: music-generation provider adapter
-- `AIGenerationPipeline`: cross-service orchestration with unified async polling, timeouts, and failure recovery
-- `PromptGenerationStrategy`: extensible prompt strategies; preset themes and scenes register as strategies
-- `MainWindow`: parameter, preview, and task-state management
-
-Core technologies: Python, PyQt5, the Volcengine SDK, LibLibAI APIs, and FFmpeg/media-processing libraries.
-
 ## Quick Start
 
 ### Requirements
@@ -121,16 +80,53 @@ python ai-video-workflow.py
 
 A typical session: pick a theme and scenes to generate prompts and confirm them → generate images and page through the candidates → run image-to-video → generate the soundtrack and compose the final video (outputs are saved to the `output` directory, and the workflow can be reset at any time).
 
+## Context
+
+Generative-video workflows often depend on several models and vendors: one interprets the brief, another creates images, and others generate video or music. Moving prompts and files manually between services increases waiting time, version-management overhead, and retry effort.
+
+AI Video Workflow organizes the steps into a visual pipeline and allows users to review and select outputs at key stages.
+
+## Capabilities
+
+- **LLM prompt generation**: a built-in prompt generator powered by the Doubao LLM offers preset themes and scene combinations, producing a full set of image and music prompts plus draft titles and tags in one click (confirmed by a human before publishing)
+- **Text-to-image**: submits jobs to the LibLibAI platform with a wide choice of Checkpoints, LoRA models, and sampling parameters; candidates can be generated repeatedly and compared
+- **Image-to-video**: calls the Volcengine Jimeng I2V model to turn a selected still image into a smooth, natural-looking clip
+- **Text-to-music**: connects to the Jimeng music model to generate a custom soundtrack from a text description of style, mood, and instrumentation
+- **Asynchronous job orchestration**: polls task status across providers, collects output files, handles failure boundaries, and manages multiple candidate image, video, and audio versions
+- **Composition with human selection points**: FFmpeg composes the final video from the generated footage and music; prompt confirmation, image selection, and final review all remain human decisions, with page-through navigation for comparing candidate images
+- **Three-stage desktop interface**: the creation process is divided into "text-to-image → image-to-video → text-to-music & composition" stages, with centralized parameters, live media previews, task-state management, and a one-click reset in a PyQt5 UI
+
+## Workflow
+
+```text
+Creative brief
+    -> Prompt generation
+    -> Human review
+    -> Text-to-image
+    -> Image selection
+    -> Image-to-video
+    -> Music generation
+    -> Media composition
+    -> Final review
+```
+
+## Technical Design
+
+- `LiblibClient`: text-to-image submission and status polling
+- `JimengI2VClient`: image-to-video provider adapter
+- `JimengMusicClient`: music-generation provider adapter
+- `AIGenerationPipeline`: cross-service orchestration with unified async polling, timeouts, and failure recovery
+- `PromptGenerationStrategy`: extensible prompt strategies; preset themes and scenes register as strategies
+- `MainWindow`: parameter, preview, and task-state management
+
+Core technologies: Python, PyQt5, the Volcengine SDK, LibLibAI APIs, and FFmpeg/media-processing libraries.
+
 ## Limitations and Responsible Use
 
 - Provider APIs, quotas, and model behavior may change.
 - Generated outputs require human review and must comply with copyright and provider terms.
 - API credentials must remain in secure local configuration and never be committed.
 - The current implementation is a workflow prototype and does not yet include comprehensive automated tests or CI.
-
-## What This Project Demonstrates
-
-The core value is not a single generated asset. It is the abstraction of multiple model providers, asynchronous job orchestration, failure boundaries, and human approval points: each provider is wrapped as a replaceable client, prompt strategies are extensible, and output at key stages advances only after a human selects it.
 
 ## 📂 More Projects
 
@@ -144,14 +140,12 @@ The core value is not a single generated asset. It is the abstraction of multipl
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
+## Get in touch
+
+If this workflow helped you, I’d appreciate a star. If you make a video with it, feel free to send me the result. I’d like to see what you made.
+
+My email and other projects are on [my GitHub profile](https://github.com/toki-plus). You’re welcome to email me about working together, too.
+
 ## License
 
 See [LICENSE](./LICENSE).
-
-## Save this project
-
-Star the repository if you want a reference for connecting several AI services into one video workflow.
-
-## About the author
-
-Explore my other tools, MetaTrader projects, and market research on [Toki’s GitHub profile](https://github.com/toki-plus).
