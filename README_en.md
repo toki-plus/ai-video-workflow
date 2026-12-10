@@ -6,6 +6,8 @@ Write prompts, compare generated images, animate the image you select, and add m
 
 Public desktop prototype source. External services generate the images, video, and music, so availability depends on their current account and API requirements.
 
+[Quick start](#quick-start) · [Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Contact](#contact)
+
 ## Example workflow
 
 Describe a scene, generate several images, and pick one. Animate that image, then generate music that fits the scene. The app keeps candidates and previews visible along the way.
@@ -80,6 +82,20 @@ python ai-video-workflow.py
 
 A typical session: pick a theme and scenes to generate prompts and confirm them → generate images and page through the candidates → run image-to-video → generate the soundtrack and compose the final video (outputs are saved to the `output` directory, and the workflow can be reset at any time).
 
+## Using the interface and workflow
+
+### Prepare the prompts
+
+Describe the scene, framing, and mood. Review the editable prompt drafts, then choose the descriptions for image, video, and music generation.
+
+### Pick a candidate image
+
+The image-generation panel controls the model and parameters and displays the candidates. Check the subject and composition before sending a selected image to image-to-video generation.
+
+### Music and final assembly
+
+Separate services generate video and music. Check which stages completed before assembling the available results. Review motion, music volume, and duration. Changes in service access can affect individual stages.
+
 ## Context
 
 Generative-video workflows often depend on several models and vendors: one interprets the brief, another creates images, and others generate video or music. Moving prompts and files manually between services increases waiting time, version-management overhead, and retry effort.
@@ -140,11 +156,11 @@ Core technologies: Python, PyQt5, the Volcengine SDK, LibLibAI APIs, and FFmpeg/
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
-## Get in touch
+## Contact
 
-If this workflow helped you, I’d appreciate a star. If you make a video with it, feel free to send me the result. I’d like to see what you made.
+If you’re interested in this project, consider giving it a star. Your support encourages me to keep improving it.
 
-My email and other projects are on [my GitHub profile](https://github.com/toki-plus). You’re welcome to email me about working together, too.
+If you’d like to learn more, share feedback, or discuss a collaboration, you can reach me through [my GitHub profile](https://github.com/toki-plus).
 
 ## License
 
