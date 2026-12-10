@@ -1,10 +1,40 @@
-# AI Video Workflow
+# AI Video Workflow · From a prompt to a scored video
 
-[简体中文](./README.md) | [English](./README_en.md)
+[简体中文](./README.md)
 
-AI Video Workflow is a desktop prototype that combines prompt generation, text-to-image, image-to-video, music generation, and final media composition.
+Write prompts, compare generated images, animate the image you select, and add music from one desktop app. Follow the intermediate results to see how several generative services contribute to the final clip.
 
-The project connects prompt generation, text-to-image, image-to-video, text-to-music, and media composition in one desktop application. Its focus is cross-provider orchestration, state management, and human review points.
+Public desktop prototype source. External services generate the images, video, and music, so availability depends on their current account and API requirements.
+
+## Example workflow
+
+Describe a scene, generate several images, and pick one. Animate that image, then generate music that fits the scene. The app keeps candidates and previews visible along the way.
+
+## Screenshots and demo
+
+<p align="center">
+  <img src="./assets/cover_demo_video.gif" alt="Generation example: final video" width="600"/>
+  <br>
+  <em>End-to-end example: from prompts to a finished video with soundtrack (animated demo).</em>
+</p>
+
+<p align="center">
+  <img src="./assets/cover_software01.png" alt="Main interface: prompt generation" width="800"/>
+  <br>
+  <em>Main interface: prompt generation section.</em>
+</p>
+
+<p align="center">
+  <img src="./assets/cover_demo_picture.png" alt="Generation example: candidate image" width="390"/>
+  <br>
+  <em>Generation example: a candidate image before image-to-video.</em>
+</p>
+
+<p align="center">
+  <img src="./assets/cover_software02.png" alt="Main interface: image parameters" width="800"/>
+  <br>
+  <em>Main interface: image parameters section.</em>
+</p>
 
 ## Context
 
@@ -21,29 +51,6 @@ AI Video Workflow organizes the steps into a visual pipeline and allows users to
 - **Asynchronous job orchestration**: polls task status across providers, collects output files, handles failure boundaries, and manages multiple candidate image, video, and audio versions
 - **Composition with human selection points**: FFmpeg composes the final video from the generated footage and music; prompt confirmation, image selection, and final review all remain human decisions, with page-through navigation for comparing candidate images
 - **Three-stage desktop interface**: the creation process is divided into "text-to-image → image-to-video → text-to-music & composition" stages, with centralized parameters, live media previews, task-state management, and a one-click reset in a PyQt5 UI
-
-## 📸 Screenshots
-
-<p align="center">
-  <img src="./assets/cover_demo_video.gif" alt="Generation example: final video" width="600"/>
-  <br>
-  <em>End-to-end example: from prompts to a finished video with soundtrack (animated demo).</em>
-</p>
-<p align="center">
-  <img src="./assets/cover_software01.png" alt="Main interface: prompt generation" width="800"/>
-  <br>
-  <em>Main interface: prompt generation section.</em>
-</p>
-<p align="center">
-  <img src="./assets/cover_software02.png" alt="Main interface: image parameters" width="800"/>
-  <br>
-  <em>Main interface: image parameters section.</em>
-</p>
-<p align="center">
-  <img src="./assets/cover_demo_picture.png" alt="Generation example: candidate image" width="390"/>
-  <br>
-  <em>Generation example: a candidate image before image-to-video.</em>
-</p>
 
 ## Workflow
 
@@ -141,10 +148,10 @@ The core value is not a single generated asset. It is the abstraction of multipl
 
 See [LICENSE](./LICENSE).
 
+## Save this project
 
-## Finance and Quantitative Projects
+Star the repository if you want a reference for connecting several AI services into one video workflow.
 
-If you’re interested in financial markets, quantitative trading, or trading tools, explore my work at [TokiQuantLab](https://github.com/TokiQuantLab).
+## About the author
 
-- [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) — A daily market brief with financial news, economic events, and technical data.
-- [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — An MT5 workspace for charting, batch orders, and position management, with a demo-account edition.
+Explore my other tools, MetaTrader projects, and market research on [Toki’s GitHub profile](https://github.com/toki-plus).
